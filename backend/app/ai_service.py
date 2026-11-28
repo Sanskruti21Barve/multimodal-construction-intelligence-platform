@@ -55,6 +55,13 @@ def _fallback_analysis(
     )
 
 
+def _get_client(api_key: str) -> genai.Client:
+    return genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
+
+
 def analyze_construction_site(
     project_name: str,
     phase: str,
@@ -68,7 +75,7 @@ def analyze_construction_site(
     if not api_key:
         return _fallback_analysis(project_name, phase, notes, area_sqft, budget_inr, bool(image_bytes))
 
-    client = genai.Client(api_key=api_key)
+    client = _get_client(api_key)
     prompt = f"""
 You are a Construction Intelligence Assistant for preliminary site decision support.
 Analyze the following project data, site observations, and optional image.
@@ -108,7 +115,7 @@ def answer_construction_assistant(question: str, project_context: str = "") -> s
             f"active site context ({project_context[:180] if project_context else 'no context provided'})."
         )
 
-    client = genai.Client(api_key=api_key)
+    client = _get_client(api_key)
     prompt = f"""
 You are a helpful Construction Intelligence Assistant.
 Answer the user's follow-up question concisely and practically using the project context below.
