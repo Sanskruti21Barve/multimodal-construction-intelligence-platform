@@ -1,75 +1,80 @@
 # 🏗️ Multimodal Construction Intelligence Platform
 
-**🌐 Live Demo:** [https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Live_App-2ea44f?style=for-the-badge)](https://construction-ai-frontend.onrender.com/)
 
-A full-stack web application built to help analyze construction site details, field notes, and site photos—combining multimodal AI analysis with an interactive construction assistant.
+> **🌐 Live Application:** **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)**
+
+An AI-powered full-stack web platform designed to analyze construction site parameters, field notes, and site photos—pairing **multimodal visual + text evaluation** with an interactive **construction engineering AI assistant**.
 
 ---
 
-## 📌 Contents
+## 📑 Table of Contents
 
 - [🚀 Live Demo](#-live-demo)
 - [🏗️ About the Project](#️-about-the-project)
 - [⚡ What the Platform Can Do](#-what-the-platform-can-do)
 - [🤖 What the AI Assistant Can Do](#-what-the-ai-assistant-can-do)
-- [✅ Topic Requirements Satisfied](#-topic-requirements-satisfied)
+- [✅ Domain & Topic Requirements Satisfied](#-domain--topic-requirements-satisfied)
 - [🧠 Key Concepts & Keywords](#-key-concepts--keywords)
 - [💻 Languages & Tech Stack](#-languages--tech-stack)
-- [🔄 System Flow & API Routes](#-system-flow--api-routes)
-- [☁️ Deployment & Environment Setup](#️-deployment--environment-setup)
+- [🗺️ System Architecture & API Endpoints](#️-system-architecture--api-endpoints)
+- [🧪 Sample Test Cases (What to Try on the App)](#-sample-test-cases-what-to-try-on-the-app)
+- [⚙️ Setup, Commands & Deployment](#️-setup-commands--deployment)
 
 ---
 
 ## 🚀 Live Demo
 
-Open the live application here: **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)**
+- **🌍 Live Frontend App:** [https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)
+- **⚙️ Backend API:** Hosted on Render (`FastAPI` + `Uvicorn`)
 
-> ⏳ **Free Hosting Note:** The backend runs on Render's free tier and sleeps when idle. The first request after a break can take around 30–60 seconds to wake up.
+> ⏳ **Free Tier Wake-Up Note:** Because the backend runs on Render's free tier, it can sleep after periods of inactivity. The **very first request** after a break may take around **30–60 seconds** while the server wakes up.
 
 ---
 
 ## 🏗️ About the Project
 
-Construction projects involve both structured details (such as project name, construction phase, area in sq. ft., and budget in `₹` INR) and unstructured field information (such as site notes and photographs). Reviewing everything manually can slow down early hazard or defect checks.
+Construction projects combine structured inputs (such as project name, current phase, area in sq. ft., and budget in `₹` INR) with unstructured field inputs (such as site notes and photographs). Reviewing these pieces separately or manually can delay spotting safety risks, cracks, or planning issues early.
 
-This platform brings project details, optional site images, and an AI assistant together in one web interface so users can inspect site conditions and ask follow-up questions easily.
+**Multimodal Construction Intelligence Platform** brings site metadata, optional site imagery, and an AI assistant into one interface so users can run a structured analysis and ask follow-up questions grounded in their project context.
 
 ---
 
 ## ⚡ What the Platform Can Do
 
-- 📸 **Site & Image Analysis (`/api/analyze`):** Takes project details (`project_name`, `phase`, `area_sqft`, `budget_inr`, `notes`) and an optional uploaded image, then sends them for multimodal analysis.
-- 🛡️ **Safety Checks:** Helps spot potential site hazards and safety concerns early.
-- 🧱 **Crack & Surface Review:** Supports reviewing visible cracks or site conditions from uploaded photos and notes.
-- 📐 **Planning & Budget Context:** Uses construction phase, area (`sq. ft.`), and budget (`INR`) together so responses fit the project context.
-- 📋 **Structured Responses:** Uses Pydantic schemas (`ConstructionAnalysisResponse`) to keep API responses consistent.
+- 📸 **Multimodal Site Analysis (`/api/analyze`):** Evaluates project details (`project_name`, `phase`, `area_sqft`, `budget_inr`, `notes`) along with an optional uploaded image (`multipart/form-data`).
+- 🛡️ **Safety & Hazard Assessment:** Identifies potential on-site safety hazards and operational precautions.
+- 🧱 **Crack & Surface Condition Review:** Examines visible surface cracks or site conditions from uploaded images and notes.
+- 📐 **Phase & Planning Insights:** Connects the current construction phase and site area (`sq. ft.`) with practical execution and planning considerations.
+- 💰 **Budget Awareness (`INR`):** Considers project budget (`₹`) and area alongside site inputs.
+- 📋 **Structured Output:** Uses Pydantic models (`ConstructionAnalysisResponse`) so responses follow a consistent schema.
 
 ---
 
 ## 🤖 What the AI Assistant Can Do
 
-- 💬 **Follow-Up Questions (`/api/assistant`):** Answers construction-related questions while receiving `project_context` along with the user's `question`.
-- 🛠️ **Practical Guidance:** Helps clarify next steps, inspection points, and general construction questions tied to the active project.
-- ⚠️ **Basic Input Checks:** Catches empty questions (`HTTP 400`) and handles server/model errors (`HTTP 500`).
+- 💬 **Context-Aware Q&A (`/api/assistant`):** Answers follow-up construction questions while receiving `project_context` together with `question`.
+- 🔍 **Targeted Follow-Ups:** Helps clarify site inspection points, next steps, and construction questions based on the active project.
+- 🛡️ **Validation & Error Handling:** Checks for empty questions (`HTTP 400`) and reports errors cleanly (`HTTP 500`).
 
 ---
 
-## ✅ Topic Requirements Satisfied
+## ✅ Domain & Topic Requirements Satisfied
 
-| Requirement | How It Is Covered |
+| 🎯 Requirement Area | ✅ How This Project Satisfies It |
 | :--- | :--- |
-| **Multimodal Input** | Handles text/project fields plus optional image uploads in `/api/analyze`. |
-| **Construction Domain Use** | Focuses on safety, crack/condition review, planning, and INR budget context. |
-| **AI Assistant** | Provides `/api/assistant` with `project_context` for follow-up questions. |
-| **Validated Data Contracts** | Uses FastAPI and Pydantic models for structured inputs and outputs. |
-| **Live Cloud Deployment** | Hosted on Render with environment variables instead of hardcoded keys. |
+| **Multimodal Input Processing** | Accepts project/text fields plus optional image uploads (`image/*`) in `/api/analyze`. |
+| **Construction Domain Focus** | Built for construction workflows—safety, crack/condition review, phase planning, and INR budget context. |
+| **Interactive AI Assistant** | Dedicated `/api/assistant` endpoint takes `project_context` and `question` for contextual follow-up answers. |
+| **Structured API Contracts** | Uses FastAPI and Pydantic schemas (`AssistantRequest`, `AssistantResponse`, `ConstructionAnalysisResponse`). |
+| **Cloud Deployment & Secret Safety** | Deployed on Render with `GEMINI_API_KEY` and `VITE_API_URL` configured via environment variables (no hardcoded keys). |
 
 ---
 
 ## 🧠 Key Concepts & Keywords
 
-- **Domain Keywords:** Multimodal Construction Intelligence, Site Safety Analysis, Crack Assessment, Construction Planning, Budget (`INR`), Site Inspection, Construction Assistant.
-- **Technical Keywords:** Multimodal LLM, REST API, FastAPI, React, Vite, Axios, Pydantic, CORS, Environment Variables, Render Deployment, Free-Tier Cold Start.
+- **🏷️ Domain Keywords:** Multimodal Construction Intelligence, Site Safety Analysis, Crack Assessment, Construction Planning, Project Budget (`INR`), Site Inspection, Construction Engineering Assistant.
+- **🔧 Technical Keywords:** Multimodal LLM, RESTful API, FastAPI, React, Vite, Axios, Pydantic Validation, CORS Middleware, Environment Variables, Decoupled Deployment, Free-Tier Cold Start.
 
 ---
 
@@ -78,34 +83,125 @@ This platform brings project details, optional site images, and an AI assistant 
 - **Languages:** Python, JavaScript, HTML, CSS
 - **Frontend:** React, Vite, Axios
 - **Backend:** FastAPI, Uvicorn, Pydantic, Google Gemini API
-- **Hosting:** Render (Backend Web Service + Frontend Static Site)
+- **Deployment:** Render (Web Service for Backend + Static Site for Frontend)
 
 ---
 
-## 🔄 System Flow & API Routes
+## 🗺️ System Architecture & API Endpoints
 
-1. **User Browser (`React + Vite`):** Opens [https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/) and sends requests using Axios (`VITE_API_URL`).
-2. **Backend API (`FastAPI` on Render):** Receives requests and calls the Gemini service using `GEMINI_API_KEY`.
-3. **Google Gemini API:** Generates the multimodal analysis or assistant reply.
+### System Architecture
 
-### API Routes
+```text
+[ User Browser (React + Vite UI) ]
+   |  [https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)
+   |  Sends FormData / JSON via Axios (using VITE_API_URL)
+   v
+[ Render Web Service (FastAPI Backend) ]
+   |  Runs Uvicorn server
+   |  - GET  /health        -> Health status check
+   |  - POST /api/analyze   -> Multimodal site & image analysis
+   |  - POST /api/assistant -> Context-aware Q&A
+   |  Authenticates with GEMINI_API_KEY
+   v
+[ Google Gemini API ]
+   |  Performs multimodal reasoning (text, context & image)
+   v
+[ Structured Response Returned to UI ]
+```
 
-- `GET /health` — Checks whether the backend service is up and running.
-- `POST /api/analyze` — Accepts project fields and an optional image file to return a structured analysis.
-- `POST /api/assistant` — Accepts a `question` and `project_context` and returns an assistant `reply`.
+### API Endpoints Overview
+
+- `GET /health` — Confirms the backend service is running (`status: "ok"`).
+- `POST /api/analyze` — Accepts `project_name`, `phase`, `area_sqft`, `budget_inr`, `notes`, and an optional `image` file (`image/*`), returning `ConstructionAnalysisResponse`.
+- `POST /api/assistant` — Accepts `question` and `project_context` in JSON and returns `AssistantResponse` (`reply`).
 
 ---
 
-## ☁️ Deployment & Environment Setup
+## 🧪 Sample Test Cases (What to Try on the App)
 
-This project uses **only one API key** (`GEMINI_API_KEY` from Google AI Studio) on the backend. Never put your real API key inside your code or commit it to GitHub.
+Open **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)** and try these test scenarios:
 
-### Environment Variables
+1. **Test Case 1 — Foundation / Structural Phase Analysis (Text + Numbers)**
+   - **Inputs:** Project Name: `Greenfield Residential Block A`, Phase: `Foundation`, Area: `2400` sq. ft., Budget: `3500000` (`₹35,00,000`), Notes: `Checking excavation safety, drainage, and concrete curing readiness.`
+   - **What to Check:** Confirm the platform returns structured safety, planning, and budget-aware insights.
+2. **Test Case 2 — Multimodal Crack & Site Photo Inspection (Image + Notes)**
+   - **Inputs:** Upload a construction or wall/surface photo (such as a concrete/plaster surface or crack image) along with phase and notes.
+   - **What to Check:** Verify the image is accepted without MIME-type errors and the analysis references visible site/surface details.
+3. **Test Case 3 — Context-Aware AI Assistant Follow-Up**
+   - **Inputs:** After running a site analysis, ask a follow-up question in the assistant such as: `"What safety checks should we prioritize before moving to the next phase within this budget?"`
+   - **What to Check:** Confirm the assistant responds using the active project context rather than giving a generic unrelated reply.
+4. **Test Case 4 — Cold-Start & Empty Input Check**
+   - **Inputs:** If the backend was idle, allow up to ~30–60 seconds on the first request; also test submitting an empty assistant prompt to verify validation handling.
 
-- **Backend (`GEMINI_API_KEY`):** Your Google AI Studio API key set in Render's backend environment variables.
-- **Frontend (`VITE_API_URL`):** Your live backend URL (for example `https://construction-ai-backend.onrender.com`), which is not an API key—it just tells the frontend which backend URL to call.
+---
 
-### Render Configuration Used
+## ⚙️ Setup, Commands & Deployment
 
-- **Backend (Web Service):** Root directory `backend`, build command `pip install -r requirements.txt`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, and `GEMINI_API_KEY` set in Environment.
-- **Frontend (Static Site):** Root directory `frontend`, build command `npm install && npm run build`, publish directory `dist`, and `VITE_API_URL` set to the live backend URL.
+> **Note on API Keys:** Only **one** API key is used in this project (`GEMINI_API_KEY` from Google AI Studio) on the backend. `VITE_API_URL` on the frontend is simply the backend URL (not a second API key). Do **not** commit real API keys to GitHub.
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git](https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git)
+cd multimodal-construction-intelligence-platform
+```
+
+### 2. Local Backend Commands (FastAPI)
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate the virtual environment (`.venv` keeps Python packages isolated for this project):
+- **Windows (PowerShell):**
+  ```powershell
+  .venv\Scripts\Activate.ps1
+  ```
+- **macOS / Linux:**
+  ```bash
+  source .venv/bin/activate
+  ```
+
+Install dependencies, set `GEMINI_API_KEY`, and start the backend server:
+```bash
+pip install -r requirements.txt
+```
+- **Windows (PowerShell):**
+  ```powershell
+  $env:GEMINI_API_KEY="your_gemini_api_key_here"
+  uvicorn app.main:app --reload --port 8000
+  ```
+- **macOS / Linux:**
+  ```bash
+  export GEMINI_API_KEY="your_gemini_api_key_here"
+  uvicorn app.main:app --reload --port 8000
+  ```
+
+### 3. Local Frontend Commands (React + Vite)
+
+In a second terminal from the repository root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+*(Optional)* Create `frontend/.env` if you want to specify a custom backend URL locally:
+```env
+VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)
+```
+
+### 4. Render Deployment Commands & Settings
+
+- **Backend (`Web Service`):**
+  - **Root Directory:** `backend`
+  - **Build Command:** `pip install -r requirements.txt`
+  - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+  - **Environment Variable:** `GEMINI_API_KEY` = *(your Google AI Studio API key)*
+- **Frontend (`Static Site`):**
+  - **Root Directory:** `frontend`
+  - **Build Command:** `npm install && npm run build`
+  - **Publish Directory:** `dist`
+  - **Environment Variable:** `VITE_API_URL` = *(your live backend URL, e.g., `https://construction-ai-backend.onrender.com`)*
