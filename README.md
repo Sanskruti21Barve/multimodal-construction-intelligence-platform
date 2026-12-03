@@ -1,8 +1,14 @@
 # 🏗️ Multimodal Construction Intelligence Platform
 
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Live_App-2ea44f?style=for-the-badge)](https://construction-ai-frontend.onrender.com/)
+[![Demo Video](https://img.shields.io/badge/🎬_Demo_Video-Watch_on_Drive-0e7490?style=for-the-badge)](https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing)
+[![Documentation](https://img.shields.io/badge/📄_Documentation-Read_DOCX-0f294a?style=for-the-badge)](./Documentation.docx)
 
 > **🌐 Live Application:** **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)**
+
+> **🎬 Explainable Demo Video:** **[https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing](https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing)**
+
+> **📄 Project Documentation:** **[Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx](./Documentation.docx)**
 
 An AI-powered full-stack web platform designed to analyze construction site parameters, field notes, and site photos—pairing **multimodal visual + text evaluation** with an interactive **construction engineering AI assistant**.
 
@@ -11,6 +17,8 @@ An AI-powered full-stack web platform designed to analyze construction site para
 ## 📑 Table of Contents
 
 - [🚀 Live Demo](#-live-demo)
+- [🎬 Explainable Demo Video](#-explainable-demo-video)
+- [📄 Project Documentation](#-project-documentation)
 - [🏗️ About the Project](#️-about-the-project)
 - [⚡ What the Platform Can Do](#-what-the-platform-can-do)
 - [🤖 What the AI Assistant Can Do](#-what-the-ai-assistant-can-do)
@@ -29,6 +37,20 @@ An AI-powered full-stack web platform designed to analyze construction site para
 - **⚙️ Backend API:** Hosted on Render (`FastAPI` + `Uvicorn`)
 
 > ⏳ **Free Tier Wake-Up Note:** Because the backend runs on Render's free tier, it can sleep after periods of inactivity. The **very first request** after a break may take around **30–60 seconds** while the server wakes up.
+
+---
+
+## 🎬 Explainable Demo Video
+
+- **🎥 Watch Walkthrough Video:** [https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing](https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing)
+- Demonstrates end-to-end multimodal crack & site inspection, context-aware Construction Assistant follow-up Q&A, and text-only baseline evaluation.
+
+---
+
+## 📄 Project Documentation
+
+- **📘 Full Technical Documentation (Word / `.docx`):** [`Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx`](./Documentation.docx)
+  - Contains the complete project overview, real-world scenarios, 4-layer system architecture & flowchart, REST API specifications (`GET /health`, `POST /api/analyze`, `POST /api/assistant`), local setup steps, UI walkthrough, Render deployment guide, and verification test matrix.
 
 ---
 
@@ -91,23 +113,7 @@ Construction projects combine structured inputs (such as project name, current p
 
 ### System Architecture
 
-```text
-[ User Browser (React + Vite UI) ]
-   |  [https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)
-   |  Sends FormData / JSON via Axios (using VITE_API_URL)
-   v
-[ Render Web Service (FastAPI Backend) ]
-   |  Runs Uvicorn server
-   |  - GET  /health        -> Health status check
-   |  - POST /api/analyze   -> Multimodal site & image analysis
-   |  - POST /api/assistant -> Context-aware Q&A
-   |  Authenticates with GEMINI_API_KEY
-   v
-[ Google Gemini API ]
-   |  Performs multimodal reasoning (text, context & image)
-   v
-[ Structured Response Returned to UI ]
-```
+![Multimodal Construction Intelligence Platform System Architecture](./assets/system-architecture.png)
 
 ### API Endpoints Overview
 
@@ -122,16 +128,16 @@ Construction projects combine structured inputs (such as project name, current p
 Open **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)** and try these test scenarios:
 
 1. **Test Case 1 — Foundation / Structural Phase Analysis (Text + Numbers)**
-   - **Inputs:** Project Name: `Greenfield Residential Block A`, Phase: `Foundation`, Area: `2400` sq. ft., Budget: `3500000` (`₹35,00,000`), Notes: `Checking excavation safety, drainage, and concrete curing readiness.`
-   - **What to Check:** Confirm the platform returns structured safety, planning, and budget-aware insights.
+  - **Inputs:** Project Name: `Greenfield Residential Block A`, Phase: `Foundation`, Area: `2400` sq. ft., Budget: `3500000` (`₹35,00,000`), Notes: `Checking excavation safety, drainage, and concrete curing readiness.`
+  - **What to Check:** Confirm the platform returns structured safety, planning, and budget-aware insights.
 2. **Test Case 2 — Multimodal Crack & Site Photo Inspection (Image + Notes)**
-   - **Inputs:** Upload a construction or wall/surface photo (such as a concrete/plaster surface or crack image) along with phase and notes.
-   - **What to Check:** Verify the image is accepted without MIME-type errors and the analysis references visible site/surface details.
+  - **Inputs:** Upload a construction or wall/surface photo (such as a concrete/plaster surface or crack image) along with phase and notes.
+  - **What to Check:** Verify the image is accepted without MIME-type errors and the analysis references visible site/surface details.
 3. **Test Case 3 — Context-Aware AI Assistant Follow-Up**
-   - **Inputs:** After running a site analysis, ask a follow-up question in the assistant such as: `"What safety checks should we prioritize before moving to the next phase within this budget?"`
-   - **What to Check:** Confirm the assistant responds using the active project context rather than giving a generic unrelated reply.
+  - **Inputs:** After running a site analysis, ask a follow-up question in the assistant such as: `"What safety checks should we prioritize before moving to the next phase within this budget?"`
+  - **What to Check:** Confirm the assistant responds using the active project context rather than giving a generic unrelated reply.
 4. **Test Case 4 — Cold-Start & Empty Input Check**
-   - **Inputs:** If the backend was idle, allow up to ~30–60 seconds on the first request; also test submitting an empty assistant prompt to verify validation handling.
+  - **Inputs:** If the backend was idle, allow up to ~30–60 seconds on the first request; also test submitting an empty assistant prompt to verify validation handling.
 
 ---
 
@@ -148,49 +154,47 @@ cd multimodal-construction-intelligence-platform
 
 ### 2. Local Backend Commands (FastAPI)
 
-```bash
+```powershell
+# Windows (PowerShell):
 cd backend
 python -m venv .venv
-```
-
-Activate the virtual environment (`.venv` keeps Python packages isolated for this project):
-- **Windows (PowerShell):**
-  ```powershell
-  .venv\Scripts\Activate.ps1
-  ```
-- **macOS / Linux:**
-  ```bash
-  source .venv/bin/activate
-  ```
-
-Install dependencies, set `GEMINI_API_KEY`, and start the backend server:
-```bash
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+$env:GEMINI_API_KEY="your_gemini_api_key_here"
+uvicorn app.main:app --reload --port 8000
 ```
-- **Windows (PowerShell):**
-  ```powershell
-  $env:GEMINI_API_KEY="your_gemini_api_key_here"
-  uvicorn app.main:app --reload --port 8000
-  ```
-- **macOS / Linux:**
-  ```bash
-  export GEMINI_API_KEY="your_gemini_api_key_here"
-  uvicorn app.main:app --reload --port 8000
-  ```
+
+```cmd
+# Windows (CMD):
+cd backend
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+set GEMINI_API_KEY=your_gemini_api_key_here
+uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+# macOS / Linux (Bash):
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export GEMINI_API_KEY="your_gemini_api_key_here"
+uvicorn app.main:app --reload --port 8000
+```
 
 ### 3. Local Frontend Commands (React + Vite)
 
-In a second terminal from the repository root:
-
 ```bash
+# Open a second terminal from the repository root (Windows / macOS / Linux):
 cd frontend
 npm install
 npm run dev
-```
 
-*(Optional)* Create `frontend/.env` if you want to specify a custom backend URL locally:
-```env
-VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)
+# Optional local frontend/.env configuration:
+# Windows (PowerShell): "VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)" | Out-File -FilePath .env -Encoding utf8
+# macOS / Linux (Bash): printf "VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)\n" > .env
 ```
 
 ### 4. Render Deployment Commands & Settings
