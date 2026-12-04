@@ -147,7 +147,7 @@ Open **[https://construction-ai-frontend.onrender.com/](https://construction-ai-
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git](https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git)
+git clone https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git
 cd multimodal-construction-intelligence-platform
 ```
 
