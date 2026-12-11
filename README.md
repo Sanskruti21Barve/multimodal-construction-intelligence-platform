@@ -1,7 +1,7 @@
 # 🏗️ Multimodal Construction Intelligence Platform
 
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Live_App-2ea44f?style=for-the-badge)](https://construction-ai-frontend.onrender.com/)
-[![Demo Video](https://img.shields.io/badge/🎬_Demo_Video-Watch_on_Drive-0e7490?style=for-the-badge)]([https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing](https://drive.google.com/file/d/1G363mBtg8YSmkQ8JbquYqUs2c5FogB7c/view?usp=sharing))
+[![Demo Video](https://img.shields.io/badge/🎬_Demo_Video-Watch_on_Drive-0e7490?style=for-the-badge)]((https://drive.google.com/file/d/1G363mBtg8YSmkQ8JbquYqUs2c5FogB7c/view?usp=sharing))
 [![Documentation](https://img.shields.io/badge/📄_Documentation-Read_DOCX-0f294a?style=for-the-badge)](./Documentation.docx)
 
 > **🌐 Live Application:** **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)**
