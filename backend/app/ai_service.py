@@ -1,7 +1,32 @@
 import os
 from google import genai
 from google.genai import types
-from .schemas import ConstructionAnalysisResponse
+from .schemas import ConstructionAnalysisResponse, WeatherAdvisory
+
+
+def _fallback_weather_advisory(phase: str, weather_info: str) -> WeatherAdvisory:
+    cleaned_weather = weather_info.strip()
+    lower_w = cleaned_weather.lower()
+
+    if any(word in lower_w for word in ["rain", "storm", "thunder", "flood", "heavy wind", "gust"]):
+        level = "Restricted"
+    elif cleaned_weather:
+        level = "Caution"
+    else:
+        level = "Caution"
+
+    return WeatherAdvisory(
+        condition_summary=(
+            cleaned_weather
+            if cleaned_weather
+            else f"General site conditions for '{phase or 'active construction'}' (no specific forecast entered)"
+        ),
+        advisory_level=level,
+        work_precautions=[
+            "Protect freshly poured concrete, exposed reinforcement, and moisture-sensitive materials from rain or dew",
+            "Pause high-elevation or crane/scaffold work if wind gusts or wet surfaces create slip/fall risks",
+        ],
+    )
 
 
 def _fallback_analysis(
@@ -10,6 +35,7 @@ def _fallback_analysis(
     notes: str,
     area_sqft: str,
     budget_inr: str,
+    weather_info: str,
     has_image: bool,
 ) -> ConstructionAnalysisResponse:
     return ConstructionAnalysisResponse(
@@ -52,6 +78,7 @@ def _fallback_analysis(
                 "Account for rework/remediation buffer if defects or schedule delays are confirmed",
             ],
         },
+        weather_advisory=_fallback_weather_advisory(phase, weather_info),
     )
 
 
@@ -68,24 +95,34 @@ def analyze_construction_site(
     area_sqft: str,
     budget_inr: str,
     notes: str,
+    weather_info: str = "",
     image_bytes: bytes | None = None,
     mime_type: str | None = None,
 ) -> ConstructionAnalysisResponse:
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        return _fallback_analysis(project_name, phase, notes, area_sqft, budget_inr, bool(image_bytes))
+        return _fallback_analysis(
+            project_name,
+            phase,
+            notes,
+            area_sqft,
+            budget_inr,
+            weather_info,
+            bool(image_bytes),
+        )
 
     client = _get_client(api_key)
     prompt = f"""
 You are a Construction Intelligence Assistant for preliminary site decision support.
-Analyze the following project data, site observations, and optional image.
-Provide practical, clear, structured insights across safety, crack/defect assessment, planning, and valuation.
+Analyze the following project data, site observations, weather/site conditions, and optional image.
+Provide practical, clear, structured insights across safety, crack/defect assessment, planning, valuation, and weather/site advisory.
 Note that outputs are preliminary decision support and do not replace licensed engineering sign-off.
 
 Project Name: {project_name or "Not specified"}
 Current Phase: {phase or "Not specified"}
 Approximate Area (sq.ft): {area_sqft or "Not specified"}
 Target / Reference Budget (INR): {budget_inr or "Not specified"}
+Site Weather / Conditions: {weather_info or "Not specified"}
 Site Notes / Observations: {notes or "No additional text notes provided"}
 """
     contents: list = [prompt]

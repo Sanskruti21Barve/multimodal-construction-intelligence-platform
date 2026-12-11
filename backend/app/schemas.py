@@ -21,6 +21,12 @@ class PlanningAndValuation(BaseModel):
     valuation_notes: list[str] = Field(description="Key cost drivers or budget risks")
 
 
+class WeatherAdvisory(BaseModel):
+    condition_summary: str = Field(description="Current or expected site weather condition summary")
+    advisory_level: str = Field(description="Favorable, Caution, or Restricted")
+    work_precautions: list[str] = Field(description="Weather-related site and curing/material precautions")
+
+
 class ConstructionAnalysisResponse(BaseModel):
     project_name: str
     phase: str
@@ -28,6 +34,7 @@ class ConstructionAnalysisResponse(BaseModel):
     safety: SafetyAnalysis
     crack_assessment: CrackAssessment
     planning_and_valuation: PlanningAndValuation
+    weather_advisory: WeatherAdvisory | None = None
 
 
 class AssistantRequest(BaseModel):

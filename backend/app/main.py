@@ -37,6 +37,7 @@ async def analyze_site(
     area_sqft: str = Form(""),
     budget_inr: str = Form(""),
     notes: str = Form(""),
+    weather_info: str = Form(""),
     image: UploadFile | None = File(default=None),
 ):
     image_bytes: bytes | None = None
@@ -55,6 +56,7 @@ async def analyze_site(
             area_sqft=area_sqft,
             budget_inr=budget_inr,
             notes=notes,
+            weather_info=weather_info,
             image_bytes=image_bytes,
             mime_type=mime_type,
         )
