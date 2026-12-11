@@ -42,7 +42,7 @@ An AI-powered full-stack web platform designed to analyze construction site para
 
 ## 🎬 Explainable Demo Video
 
-- **🎥 Watch Walkthrough Video:** [https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing](https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing)
+- **🎥 Watch Walkthrough Video:** [https://drive.google.com/file/d/1buOJVT4x4RitRR3r7KoutXX5OyV-ViNo/view?usp=sharing](https://drive.google.com/file/d/1G363mBtg8YSmkQ8JbquYqUs2c5FogB7c/view?usp=sharing)
 - Demonstrates end-to-end multimodal crack & site inspection, context-aware Construction Assistant follow-up Q&A, and text-only baseline evaluation.
 
 ---
