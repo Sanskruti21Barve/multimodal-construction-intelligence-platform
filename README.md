@@ -127,3 +127,110 @@ multimodal-construction-intelligence-platform/
 ├── Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx
 ├── Multimodal_System_Architecture.jpeg
 └── README.md
+```
+
+---
+
+## 🗺️ System Architecture & API Endpoints
+
+### System Architecture
+
+![Multimodal Construction Intelligence Platform System Architecture](./Multimodal_System_Architecture.jpeg)
+
+### REST API Reference
+
+| Endpoint | Method | Request Format / Payload | Purpose & Response |
+| :--- | :--- | :--- | :--- |
+| `/health` | `GET` | None | Checks backend health and wake-up status; returns `{"status": "ok"}`. |
+| `/api/analyze` | `POST` | `multipart/form-data`: `project_name`, `phase`, `area_sqft`, `budget_inr`, `weather/conditions`, `notes`, optional `image` | Runs multimodal evaluation and returns structured JSON for schedule status, safety risk, crack diagnostics, planning/valuation, and weather advisory. |
+| `/api/assistant` | `POST` | `application/json`: `question`, `project_context` | Validates non-empty `question` (`HTTP 400` if blank) and returns a context-grounded assistant reply. |
+
+---
+
+## 🧪 Sample Test Cases (What to Try on the App)
+
+Open **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)** and try these test scenarios:
+
+1. **Test Case 1 — Rainy Slab Crack Preset + Image + Weather (`Metro Heights Block B`)**
+   - **Inputs:** Select **Rainy Slab Crack** (`Metro Heights Block B`, Phase: `Structural Slab & Masonry`, Area: `2400` sq. ft., Reference Budget: `₹45,00,000`, Weather: `Rainy 28°C with wet slab surface`, Notes on slab crack & wet work) and attach a concrete crack photo, then click **Run Multimodal Analysis**.
+   - **What to Check:** Confirm the report flags `SCHEDULE: AT RISK`, assigns `RISK: MEDIUM` and `SEVERITY: MODERATE`, identifies crack cause & inspection steps, estimates INR valuation, and shows the `CAUTION` Weather & Daily Site Advisory.
+2. **Test Case 2 — Hot-Heat Curing Evaluation & PDF Export (`Skyline Commercial Wing A`)**
+   - **Inputs:** Test an **RCC Casting & Curing** scenario under `36°C` hot/dry weather conditions, then click **Print / Save PDF**.
+   - **What to Check:** Verify curing/heat-stress recommendations appear in the report and the print/PDF preview opens cleanly.
+3. **Test Case 3 — Context-Aware AI Assistant Follow-Up**
+   - **Inputs:** After a report is generated, click a prompt chip (such as *"Hi! Give a quick, friendly summary of this site's current status."*) or enter a custom question.
+   - **What to Check:** Confirm the assistant answers using the active project's weather, crack findings, safety risk, and valuation context.
+4. **Test Case 4 — Cold-Start, Reset & Empty Prompt Validation**
+   - **Inputs:** Allow ~30–60 seconds if the free-tier backend is waking up; test **Reset Fields** and try submitting a blank assistant question.
+   - **What to Check:** Confirm fields reset cleanly and a blank assistant prompt is rejected (`HTTP 400`).
+
+---
+
+## ⚙️ Setup, Commands & Deployment
+
+> **Note on API Keys:** Only **one** API key is used in this project (`GEMINI_API_KEY` from Google AI Studio) on the backend. `VITE_API_URL` on the frontend is simply the backend URL (not a second API key). Do **not** commit real API keys to GitHub.
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git](https://github.com/Sanskruti21Barve/multimodal-construction-intelligence-platform.git)
+cd multimodal-construction-intelligence-platform
+```
+
+### 2. Local Backend Commands (FastAPI)
+
+```powershell
+# Windows (PowerShell):
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:GEMINI_API_KEY="your_gemini_api_key_here"
+uvicorn app.main:app --reload --port 8000
+```
+
+```cmd
+# Windows (CMD):
+cd backend
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+set GEMINI_API_KEY=your_gemini_api_key_here
+uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+# macOS / Linux (Bash):
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export GEMINI_API_KEY="your_gemini_api_key_here"
+uvicorn app.main:app --reload --port 8000
+```
+
+### 3. Local Frontend Commands (React + Vite)
+
+```bash
+# Open a second terminal from the repository root (Windows / macOS / Linux):
+cd frontend
+npm install
+npm run dev
+
+# Optional local frontend/.env configuration:
+# Windows (PowerShell): "VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)" | Out-File -FilePath .env -Encoding utf8
+# macOS / Linux (Bash): printf "VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)\n" > .env
+```
+
+### 4. Render Deployment Commands & Settings
+
+- **Backend (`Web Service`):**
+  - **Root Directory:** `backend`
+  - **Build Command:** `pip install -r requirements.txt`
+  - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+  - **Environment Variable:** `GEMINI_API_KEY` = *(your Google AI Studio API key)*
+- **Frontend (`Static Site`):**
+  - **Root Directory:** `frontend`
+  - **Build Command:** `npm install && npm run build`
+  - **Publish Directory:** `dist`
+  - **Environment Variable:** `VITE_API_URL` = *(your live backend URL, e.g., `https://construction-ai-backend.onrender.com`)*
