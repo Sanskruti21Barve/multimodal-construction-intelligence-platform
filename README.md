@@ -113,7 +113,7 @@ Construction projects combine structured inputs (such as project name, current p
 
 ### System Architecture
 
-![Multimodal Construction Intelligence Platform System Architecture](./system-architecture.png)
+![Multimodal Construction Intelligence Platform System Architecture](./Multimodal_System_Architecture.JPEG)
 ### API Endpoints Overview
 
 - `GET /health` — Confirms the backend service is running (`status: "ok"`).
