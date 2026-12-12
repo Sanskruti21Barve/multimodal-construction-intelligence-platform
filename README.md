@@ -2,13 +2,13 @@
 
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_Live_App-2ea44f?style=for-the-badge)](https://construction-ai-frontend.onrender.com/)
 [![Demo Video](https://img.shields.io/badge/🎬_Demo_Video-Watch_on_Drive-0e7490?style=for-the-badge)](https://drive.google.com/file/d/1G363mBtg8YSmkQ8JbquYqUs2c5FogB7c/view?usp=sharing)
-[![Documentation](https://img.shields.io/badge/📄_Documentation-Read_DOCX-0f294a?style=for-the-badge)](./Documentation.docx)
+[![Documentation](https://img.shields.io/badge/📄_Documentation-Read_DOCX-0f294a?style=for-the-badge)](./Project_Documentation.docx)
 
 > **🌐 Live Application:** **[https://construction-ai-frontend.onrender.com/](https://construction-ai-frontend.onrender.com/)**
 
 > **🎬 Explainable Demo Video:** **[https://drive.google.com/file/d/1G363mBtg8YSmkQ8JbquYqUs2c5FogB7c/view?usp=sharing](https://drive.google.com/file/d/1G363mBtg8YSmkQ8JbquYqUs2c5FogB7c/view?usp=sharing)**
 
-> **📄 Project Documentation:** **[Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx](./Documentation.docx)**
+> **📄 Project Documentation:** **[Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx](./Project_Documentation.docx)**
 
 An AI-powered full-stack web platform designed to analyze construction site parameters, field notes, and site photos—pairing **multimodal visual + text evaluation** with an interactive **construction engineering AI assistant**.
 
@@ -49,7 +49,7 @@ An AI-powered full-stack web platform designed to analyze construction site para
 
 ## 📄 Project Documentation
 
-- **📘 Full Technical Documentation (Word / `.docx`):** [`Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx`](./Documentation.docx)
+- **📘 Full Technical Documentation (Word / `.docx`):** [`Multimodal_Construction_Intelligence_Platform_Documentation-v3_2.docx`](./Project_Documentation.docx)
   - Contains the complete project overview, real-world scenarios, 4-layer system architecture & flowchart, REST API specifications (`GET /health`, `POST /api/analyze`, `POST /api/assistant`), local setup steps, UI walkthrough, Render deployment guide, and verification test matrix.
 
 ---
